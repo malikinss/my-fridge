@@ -6,7 +6,14 @@ import prettier from "eslint-config-prettier";
 import globals from "globals";
 
 export default defineConfig(
-  { ignores: ["**/dist/**", "**/.wrangler/**", "eslint.config.js"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/.wrangler/**",
+      "**/worker-configuration.d.ts",
+      "eslint.config.js",
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   {
