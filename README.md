@@ -33,7 +33,13 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
    cp apps/api/.dev.vars.example apps/api/.dev.vars
    ```
 
-4. Start the apps:
+4. Create the database tables:
+
+   ```bash
+   pnpm --filter api db:migrate
+   ```
+
+5. Start the apps:
 
    ```bash
    pnpm dev
@@ -45,11 +51,13 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 ## Scripts
 
-| Command             | What it does                            |
-| ------------------- | --------------------------------------- |
-| `pnpm dev`          | Run web and api in development mode     |
-| `pnpm build`        | Build all packages                      |
-| `pnpm typecheck`    | Type-check all packages                 |
-| `pnpm lint`         | Lint the whole repository with ESLint   |
-| `pnpm format`       | Format all files with Prettier          |
-| `pnpm format:check` | Check formatting without changing files |
+| Command                         | What it does                                                |
+| ------------------------------- | ----------------------------------------------------------- |
+| `pnpm dev`                      | Run web and api in development mode                         |
+| `pnpm build`                    | Build all packages                                          |
+| `pnpm typecheck`                | Type-check all packages                                     |
+| `pnpm lint`                     | Lint the whole repository with ESLint                       |
+| `pnpm format`                   | Format all files with Prettier                              |
+| `pnpm format:check`             | Check formatting without changing files                     |
+| `pnpm --filter api db:generate` | Create a migration from changes in `apps/api/src/schema.ts` |
+| `pnpm --filter api db:migrate`  | Apply new migrations to the database                        |
