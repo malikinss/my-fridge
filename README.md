@@ -19,13 +19,29 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 ## Getting started
 
-```bash
-pnpm install
-pnpm dev
-```
+1. Install dependencies:
+
+   ```bash
+   pnpm install
+   ```
+
+2. Create a free Postgres database on [Neon](https://neon.com) and copy the pooled connection string.
+
+3. Create the local secrets file for the API and put the connection string into it:
+
+   ```bash
+   cp apps/api/.dev.vars.example apps/api/.dev.vars
+   ```
+
+4. Start the apps:
+
+   ```bash
+   pnpm dev
+   ```
 
 - Web: http://localhost:5173
 - API: http://localhost:8787/health
+- Database check: http://localhost:8787/health/db
 
 ## Scripts
 

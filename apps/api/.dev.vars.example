@@ -1,0 +1,3 @@
+# Copy this file to .dev.vars and put the real values there.
+# DATABASE_URL: Neon dashboard → Connect → pooled connection string.
+DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=require"

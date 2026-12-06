@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@my-fridge/shared": "workspace:*",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.13.16"
   },
   "devDependencies": {
