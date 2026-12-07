@@ -59,5 +59,6 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 | `pnpm lint`                     | Lint the whole repository with ESLint                       |
 | `pnpm format`                   | Format all files with Prettier                              |
 | `pnpm format:check`             | Check formatting without changing files                     |
+| `pnpm check`                    | Run all CI checks: format, lint, types and build            |
 | `pnpm --filter api db:generate` | Create a migration from changes in `apps/api/src/schema.ts` |
 | `pnpm --filter api db:migrate`  | Apply new migrations to the database                        |
