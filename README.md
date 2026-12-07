@@ -39,7 +39,13 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
    pnpm --filter api db:migrate
    ```
 
-5. Start the apps:
+5. Optional: fill the database with test data (a household "My home" with products, stock and a shopping list). You can run it again at any time: it replaces the old test data.
+
+   ```bash
+   pnpm --filter api db:seed
+   ```
+
+6. Start the apps:
 
    ```bash
    pnpm dev
@@ -62,3 +68,4 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 | `pnpm check`                    | Run all CI checks: format, lint, types and build            |
 | `pnpm --filter api db:generate` | Create a migration from changes in `apps/api/src/schema.ts` |
 | `pnpm --filter api db:migrate`  | Apply new migrations to the database                        |
+| `pnpm --filter api db:seed`     | Fill the database with test data                            |
