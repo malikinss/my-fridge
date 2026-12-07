@@ -15,6 +15,13 @@
       "when": 1796662602772,
       "tag": "0001_create_locations_and_categories",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796665871483,
+      "tag": "0002_create_products",
+      "breakpoints": true
     }
   ]
 }
