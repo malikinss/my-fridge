@@ -146,3 +146,30 @@ export const stockMovements = pgTable(
     index("stock_movements_batch_id_idx").on(table.batchId),
   ],
 );
+
+export const shoppingSource = pgEnum("shopping_source", ["manual", "auto"]);
+
+export const shoppingItems = pgTable(
+  "shopping_items",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => households.id, { onDelete: "cascade" }),
+    productId: uuid("product_id").references(() => products.id, {
+      onDelete: "set null",
+    }),
+    title: text("title").notNull(),
+    quantity: integer("quantity").notNull().default(1),
+    source: shoppingSource("source").notNull().default("manual"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    boughtAt: timestamp("bought_at", { withTimezone: true }),
+  },
+  (table) => [
+    check("shopping_items_quantity_check", sql`${table.quantity} > 0`),
+    index("shopping_items_household_id_idx").on(table.householdId),
+    index("shopping_items_product_id_idx").on(table.productId),
+  ],
+);

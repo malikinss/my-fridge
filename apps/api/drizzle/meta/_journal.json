@@ -29,6 +29,13 @@
       "when": 1796670876205,
       "tag": "0003_create_stock_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796675530781,
+      "tag": "0004_create_shopping_items",
+      "breakpoints": true
     }
   ]
 }
