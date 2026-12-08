@@ -54,6 +54,7 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 - Web: http://localhost:5173
 - API: http://localhost:8787/health
 - Database check: http://localhost:8787/health/db
+- Locations: http://localhost:8787/locations
 
 ## Scripts
 
