@@ -56,6 +56,17 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 - Database check: http://localhost:8787/health/db
 - Locations: http://localhost:8787/locations
 
+## API
+
+| Method   | Path             | What it does                                     |
+| -------- | ---------------- | ------------------------------------------------ |
+| `GET`    | `/locations`     | List all locations                               |
+| `POST`   | `/locations`     | Create a location: `{ householdId, name, kind }` |
+| `PATCH`  | `/locations/:id` | Change `name` and/or `kind`                      |
+| `DELETE` | `/locations/:id` | Delete a location without stock                  |
+
+Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
+
 ## Scripts
 
 | Command                         | What it does                                                |

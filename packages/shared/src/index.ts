@@ -17,3 +17,12 @@ export type LocationItem = {
 export type LocationsResponse = {
   locations: LocationItem[];
 };
+
+export type LocationResponse = {
+  location: LocationItem;
+};
+
+export type ErrorResponse = {
+  error: string;
+  issues?: { path: string; message: string }[];
+};
