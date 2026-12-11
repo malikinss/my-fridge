@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "node scripts/seed.ts"
+    "db:seed": "node scripts/seed.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@my-fridge/shared": "workspace:*",
@@ -21,6 +23,7 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "drizzle-kit": "^0.31.11",
+    "vitest": "^5.1.2",
     "wrangler": "^4.110.0"
   }
 }
