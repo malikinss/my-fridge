@@ -74,10 +74,12 @@ Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 | `pnpm dev`                      | Run web and api in development mode                         |
 | `pnpm build`                    | Build all packages                                          |
 | `pnpm typecheck`                | Type-check all packages                                     |
+| `pnpm test`                     | Run all tests once                                          |
+| `pnpm --filter api test:watch`  | Re-run api tests on every save                              |
 | `pnpm lint`                     | Lint the whole repository with ESLint                       |
 | `pnpm format`                   | Format all files with Prettier                              |
 | `pnpm format:check`             | Check formatting without changing files                     |
-| `pnpm check`                    | Run all CI checks: format, lint, types and build            |
+| `pnpm check`                    | Run all CI checks: format, lint, types, tests and build     |
 | `pnpm --filter api db:generate` | Create a migration from changes in `apps/api/src/schema.ts` |
 | `pnpm --filter api db:migrate`  | Apply new migrations to the database                        |
 | `pnpm --filter api db:seed`     | Fill the database with test data                            |
