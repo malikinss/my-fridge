@@ -58,14 +58,21 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 ## API
 
-| Method   | Path             | What it does                                     |
-| -------- | ---------------- | ------------------------------------------------ |
-| `GET`    | `/locations`     | List all locations                               |
-| `POST`   | `/locations`     | Create a location: `{ householdId, name, kind }` |
-| `PATCH`  | `/locations/:id` | Change `name` and/or `kind`                      |
-| `DELETE` | `/locations/:id` | Delete a location without stock                  |
-
-Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
+| Method                                                           | Path              | What it does                                                         |
+| ---------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------- |
+| `GET`                                                            | `/locations`      | List all locations                                                   |
+| `POST`                                                           | `/locations`      | Create a location: `{ householdId, name, kind }`                     |
+| `PATCH`                                                          | `/locations/:id`  | Change `name` and/or `kind`                                          |
+| `DELETE`                                                         | `/locations/:id`  | Delete a location without stock                                      |
+| `GET`                                                            | `/categories`     | List all categories                                                  |
+| `POST`                                                           | `/categories`     | Create a category: `{ householdId, name }`                           |
+| `PATCH`                                                          | `/categories/:id` | Rename a category: `{ name }`                                        |
+| `DELETE`                                                         | `/categories/:id` | Delete a category (its products stay, without a category)            |
+| `GET`                                                            | `/products`       | List all products                                                    |
+| `POST`                                                           | `/products`       | Create a product: `{ householdId, name, unit }` plus optional fields |
+| `PATCH`                                                          | `/products/:id`   | Change any product field except `householdId`                        |
+| `DELETE`                                                         | `/products/:id`   | Delete a product without stock                                       |
+| Errors come back as JSON: `{ "error": "...", "issues": [...] }`. |
 
 ## Scripts
 
