@@ -26,3 +26,17 @@ export type ErrorResponse = {
   error: string;
   issues?: { path: string; message: string }[];
 };
+
+export type CategoryItem = {
+  id: string;
+  householdId: string;
+  name: string;
+};
+
+export type CategoriesResponse = {
+  categories: CategoryItem[];
+};
+
+export type CategoryResponse = {
+  category: CategoryItem;
+};

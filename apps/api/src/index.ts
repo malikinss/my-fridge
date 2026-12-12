@@ -5,6 +5,7 @@ import { createDb } from "./db";
 import { AppError } from "./lib/errors";
 import { errorResponse } from "./lib/http";
 import { locationsRoutes } from "./locations/locations.routes";
+import { categoriesRoutes } from "./categories/categories.routes";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -25,6 +26,7 @@ app.get("/health/db", async (c) => {
 });
 
 app.route("/locations", locationsRoutes);
+app.route("/categories", categoriesRoutes);
 
 app.notFound((c) => errorResponse(c, 404, "Not found"));
 
