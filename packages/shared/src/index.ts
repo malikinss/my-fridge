@@ -26,3 +26,39 @@ export type ErrorResponse = {
   error: string;
   issues?: { path: string; message: string }[];
 };
+
+export type CategoryItem = {
+  id: string;
+  householdId: string;
+  name: string;
+};
+
+export type CategoriesResponse = {
+  categories: CategoryItem[];
+};
+
+export type CategoryResponse = {
+  category: CategoryItem;
+};
+
+export type ProductUnit = "pcs" | "g" | "ml" | "pack";
+
+export type ProductItem = {
+  id: string;
+  householdId: string;
+  categoryId: string | null;
+  defaultLocationId: string | null;
+  name: string;
+  unit: ProductUnit;
+  minQuantity: number;
+  trackExpiry: boolean;
+  isHomemade: boolean;
+};
+
+export type ProductsResponse = {
+  products: ProductItem[];
+};
+
+export type ProductResponse = {
+  product: ProductItem;
+};
