@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-fridge-web",
+  "compatibility_date": "2026-12-05",
+  // No "main": this worker only serves the files Vite builds into dist/.
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get index.html, so React can handle routing later.
+    "not_found_handling": "single-page-application",
+  },
+  "env": {
+    "staging": { "name": "my-fridge-web-staging" },
+    "production": { "name": "my-fridge-web-production" },
+  },
+}
