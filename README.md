@@ -25,7 +25,7 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
    pnpm install
    ```
 
-2. Create a free Postgres database on [Neon](https://neon.com) and copy the pooled connection string.
+2. Create a free Postgres database on [Neon](https://neon.com). For local work, use a separate `dev` branch (see [Environments](#environments)) and copy its pooled connection string.
 
 3. Create the local secrets file for the API and put the connection string into it:
 
@@ -75,19 +75,37 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 
+## Environments
+
+| Environment | Where it runs                                     | API worker                 | Neon branch  |
+| ----------- | ------------------------------------------------- | -------------------------- | ------------ |
+| development | your computer, `pnpm dev`                         | local                      | `dev`        |
+| staging     | Cloudflare, `pnpm --filter api deploy:staging`    | `my-fridge-api-staging`    | `staging`    |
+| production  | Cloudflare, `pnpm --filter api deploy:production` | `my-fridge-api-production` | `production` |
+
+`GET /health` shows which environment answered. Each worker has its own `DATABASE_URL` secret. To set or change it:
+
+```bash
+pnpm --filter api exec wrangler secret put DATABASE_URL --env staging
+```
+
+Never commit connection strings. Locally they live in `apps/api/.dev.vars`, which Git ignores.
+
 ## Scripts
 
-| Command                         | What it does                                                |
-| ------------------------------- | ----------------------------------------------------------- |
-| `pnpm dev`                      | Run web and api in development mode                         |
-| `pnpm build`                    | Build all packages                                          |
-| `pnpm typecheck`                | Type-check all packages                                     |
-| `pnpm test`                     | Run all tests once                                          |
-| `pnpm --filter api test:watch`  | Re-run api tests on every save                              |
-| `pnpm lint`                     | Lint the whole repository with ESLint                       |
-| `pnpm format`                   | Format all files with Prettier                              |
-| `pnpm format:check`             | Check formatting without changing files                     |
-| `pnpm check`                    | Run all CI checks: format, lint, types, tests and build     |
-| `pnpm --filter api db:generate` | Create a migration from changes in `apps/api/src/schema.ts` |
-| `pnpm --filter api db:migrate`  | Apply new migrations to the database                        |
-| `pnpm --filter api db:seed`     | Fill the database with test data                            |
+| Command                               | What it does                                                |
+| ------------------------------------- | ----------------------------------------------------------- |
+| `pnpm dev`                            | Run web and api in development mode                         |
+| `pnpm build`                          | Build all packages                                          |
+| `pnpm typecheck`                      | Type-check all packages                                     |
+| `pnpm test`                           | Run all tests once                                          |
+| `pnpm --filter api test:watch`        | Re-run api tests on every save                              |
+| `pnpm lint`                           | Lint the whole repository with ESLint                       |
+| `pnpm format`                         | Format all files with Prettier                              |
+| `pnpm format:check`                   | Check formatting without changing files                     |
+| `pnpm check`                          | Run all CI checks: format, lint, types, tests and build     |
+| `pnpm --filter api db:generate`       | Create a migration from changes in `apps/api/src/schema.ts` |
+| `pnpm --filter api db:migrate`        | Apply new migrations to the database                        |
+| `pnpm --filter api db:seed`           | Fill the database with test data                            |
+| `pnpm --filter api deploy:staging`    | Deploy the API to staging                                   |
+| `pnpm --filter api deploy:production` | Deploy the API to production                                |
