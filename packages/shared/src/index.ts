@@ -1,8 +1,11 @@
 export const APP_NAME = "My Fridge";
 
+export type AppEnv = "development" | "staging" | "production";
+
 export type HealthResponse = {
   status: "ok";
   app: string;
+  environment: AppEnv;
 };
 
 export type LocationKind = "fridge" | "freezer" | "pantry" | "supplies";

@@ -11,7 +11,11 @@ import { categoriesRoutes } from "./categories/categories.routes";
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
 app.get("/health", (c) => {
-  const body: HealthResponse = { status: "ok", app: APP_NAME };
+  const body: HealthResponse = {
+    status: "ok",
+    app: APP_NAME,
+    environment: c.env.APP_ENV,
+  };
   return c.json(body);
 });
 
