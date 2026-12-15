@@ -77,11 +77,15 @@ Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 
 ## Environments
 
-| Environment | Where it runs                                     | API worker                 | Neon branch  |
-| ----------- | ------------------------------------------------- | -------------------------- | ------------ |
-| development | your computer, `pnpm dev`                         | local                      | `dev`        |
-| staging     | Cloudflare, `pnpm --filter api deploy:staging`    | `my-fridge-api-staging`    | `staging`    |
-| production  | Cloudflare, `pnpm --filter api deploy:production` | `my-fridge-api-production` | `production` |
+| Environment | Where it runs                   | Web worker                 | API worker                 | Neon branch  |
+| ----------- | ------------------------------- | -------------------------- | -------------------------- | ------------ |
+| development | your computer, `pnpm dev`       | local (Vite)               | local                      | `dev`        |
+| staging     | Cloudflare, `deploy:staging`    | `my-fridge-web-staging`    | `my-fridge-api-staging`    | `staging`    |
+| production  | Cloudflare, `deploy:production` | `my-fridge-web-production` | `my-fridge-api-production` | `production` |
+
+Deploy web and api separately, for example `pnpm --filter web deploy:staging` and `pnpm --filter api deploy:staging`.
+
+The web worker only serves the static files that Vite builds into `apps/web/dist`. The page shows which environment it was built for.
 
 `GET /health` shows which environment answered. Each worker has its own `DATABASE_URL` secret. To set or change it:
 
@@ -109,3 +113,5 @@ Never commit connection strings. Locally they live in `apps/api/.dev.vars`, whic
 | `pnpm --filter api db:seed`           | Fill the database with test data                            |
 | `pnpm --filter api deploy:staging`    | Deploy the API to staging                                   |
 | `pnpm --filter api deploy:production` | Deploy the API to production                                |
+| `pnpm --filter web deploy:staging`    | Build and deploy the web app to staging                     |
+| `pnpm --filter web deploy:production` | Build and deploy the web app to production                  |
