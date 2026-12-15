@@ -83,7 +83,17 @@ Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 | staging     | Cloudflare, `deploy:staging`    | `my-fridge-web-staging`    | `my-fridge-api-staging`    | `staging`    |
 | production  | Cloudflare, `deploy:production` | `my-fridge-web-production` | `my-fridge-api-production` | `production` |
 
-Deploy web and api separately, for example `pnpm --filter web deploy:staging` and `pnpm --filter api deploy:staging`.
+Every merge to `main` deploys automatically (`.github/workflows/deploy.yml`). After the CI checks pass, staging gets the database migrations, the API and the web app, then a smoke test. Production does the same after a manual approval in GitHub Actions.
+
+To deploy by hand, run `pnpm --filter api deploy:staging` and `pnpm --filter web deploy:staging` (or `:production`).
+
+GitHub Actions needs these secrets:
+
+| Where                    | Secret                                           |
+| ------------------------ | ------------------------------------------------ |
+| Repository               | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`  |
+| Environment `staging`    | `DATABASE_URL` from the Neon `staging` branch    |
+| Environment `production` | `DATABASE_URL` from the Neon `production` branch |
 
 The web worker only serves the static files that Vite builds into `apps/web/dist`. The page shows which environment it was built for.
 
