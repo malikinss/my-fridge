@@ -4,3 +4,7 @@ DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=require"
 
 # BETTER_AUTH_SECRET: any long random string. Generate one with: openssl rand -base64 32
 BETTER_AUTH_SECRET="CHANGE_ME"
+
+
+# RESEND_API_KEY: locally emails are only printed in the terminal, so any value works here.
+RESEND_API_KEY="unused-locally"
