@@ -1,3 +1,6 @@
 # Copy this file to .dev.vars and put the real values there.
 # DATABASE_URL: Neon dashboard → Connect → branch "dev" → pooled connection string.
 DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=require"
+
+# BETTER_AUTH_SECRET: any long random string. Generate one with: openssl rand -base64 32
+BETTER_AUTH_SECRET="CHANGE_ME"

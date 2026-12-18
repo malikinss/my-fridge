@@ -7,6 +7,7 @@ import { errorResponse } from "./lib/http";
 import { locationsRoutes } from "./locations/locations.routes";
 import { productsRoutes } from "./products/products.routes";
 import { categoriesRoutes } from "./categories/categories.routes";
+import { authRoutes } from "./auth/auth.routes";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -30,6 +31,7 @@ app.get("/health/db", async (c) => {
   }
 });
 
+app.route("/", authRoutes);
 app.route("/locations", locationsRoutes);
 app.route("/categories", categoriesRoutes);
 app.route("/products", productsRoutes);
