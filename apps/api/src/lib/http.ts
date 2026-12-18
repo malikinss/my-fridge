@@ -15,7 +15,7 @@ export function validationError(c: Context, error: z.ZodError) {
 
 export function errorResponse(
   c: Context,
-  status: 400 | 404 | 409 | 500,
+  status: 400 | 401 | 404 | 409 | 500,
   message: string,
 ) {
   const body: ErrorResponse = { error: message };

@@ -16,7 +16,7 @@ if (!databaseUrl) {
 
 export default defineConfig({
   dialect: "postgresql",
-  schema: "./src/schema.ts",
+  schema: ["./src/schema.ts", "./src/auth/schema.ts"],
   out: "./drizzle",
   dbCredentials: { url: databaseUrl },
 });
