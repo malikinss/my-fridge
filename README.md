@@ -58,28 +58,32 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 ## API
 
-| Method   | Path                      | What it does                                                               |
-| -------- | ------------------------- | -------------------------------------------------------------------------- |
-| `GET`    | `/locations`              | List all locations                                                         |
-| `POST`   | `/locations`              | Create a location: `{ householdId, name, kind }`                           |
-| `PATCH`  | `/locations/:id`          | Change `name` and/or `kind`                                                |
-| `DELETE` | `/locations/:id`          | Delete a location without stock                                            |
-| `GET`    | `/categories`             | List all categories                                                        |
-| `POST`   | `/categories`             | Create a category: `{ householdId, name }`                                 |
-| `PATCH`  | `/categories/:id`         | Rename a category: `{ name }`                                              |
-| `DELETE` | `/categories/:id`         | Delete a category (its products stay, without a category)                  |
-| `GET`    | `/products`               | List all products                                                          |
-| `POST`   | `/products`               | Create a product: `{ householdId, name, unit }` plus optional fields       |
-| `PATCH`  | `/products/:id`           | Change any product field except `householdId`                              |
-| `DELETE` | `/products/:id`           | Delete a product without stock                                             |
-| `GET`    | `/me`                     | The signed-in user, or `401`                                               |
-| `POST`   | `/api/auth/sign-up/email` | Create a user: `{ email, password, name }` (development only)              |
-| `POST`   | `/api/auth/sign-in/email` | Sign in: `{ email, password }`, sets the session cookie (development only) |
-| `POST`   | `/api/auth/sign-out`      | Sign out and clear the session cookie                                      |
+| Method   | Path                           | What it does                                                                           |
+| -------- | ------------------------------ | -------------------------------------------------------------------------------------- |
+| `GET`    | `/locations`                   | List all locations                                                                     |
+| `POST`   | `/locations`                   | Create a location: `{ householdId, name, kind }`                                       |
+| `PATCH`  | `/locations/:id`               | Change `name` and/or `kind`                                                            |
+| `DELETE` | `/locations/:id`               | Delete a location without stock                                                        |
+| `GET`    | `/categories`                  | List all categories                                                                    |
+| `POST`   | `/categories`                  | Create a category: `{ householdId, name }`                                             |
+| `PATCH`  | `/categories/:id`              | Rename a category: `{ name }`                                                          |
+| `DELETE` | `/categories/:id`              | Delete a category (its products stay, without a category)                              |
+| `GET`    | `/products`                    | List all products                                                                      |
+| `POST`   | `/products`                    | Create a product: `{ householdId, name, unit }` plus optional fields                   |
+| `PATCH`  | `/products/:id`                | Change any product field except `householdId`                                          |
+| `DELETE` | `/products/:id`                | Delete a product without stock                                                         |
+| `GET`    | `/me`                          | The signed-in user, or `401`                                                           |
+| `POST`   | `/api/auth/sign-up/email`      | Create a user: `{ email, password, name }` (development only)                          |
+| `POST`   | `/api/auth/sign-in/email`      | Sign in: `{ email, password }`, sets the session cookie (development only)             |
+| `POST`   | `/api/auth/sign-out`           | Sign out and clear the session cookie                                                  |
+| `POST`   | `/api/auth/sign-in/magic-link` | Email a sign-in link: `{ email, callbackURL? }`                                        |
+| `GET`    | `/api/auth/magic-link/verify`  | The link from the email: signs in, sets the session cookie, redirects to `callbackURL` |
 
 Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 
 Auth routes under `/api/auth/*` are handled by [Better Auth](https://www.better-auth.com). A `POST` that sends a session cookie must also send an `Origin` header (CSRF protection).
+
+In development the magic link email is not sent: the link is printed in the terminal where `pnpm --filter api dev` runs. On staging and production it is sent through [Resend](https://resend.com).
 
 ## Environments
 
@@ -103,7 +107,7 @@ GitHub Actions needs these secrets:
 
 The web worker only serves the static files that Vite builds into `apps/web/dist`. The page shows which environment it was built for.
 
-`GET /health` shows which environment answered. Each worker has its own `DATABASE_URL` and `BETTER_AUTH_SECRET` secrets. To set or change one:
+`GET /health` shows which environment answered. Each worker has its own `DATABASE_URL`, `BETTER_AUTH_SECRET` and `RESEND_API_KEY` secrets. To set or change one:
 
 ```bash
 pnpm --filter api exec wrangler secret put DATABASE_URL --env staging
