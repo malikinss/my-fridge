@@ -10,6 +10,7 @@
   "vars": {
     "APP_ENV": "development",
     "BETTER_AUTH_URL": "http://localhost:8787",
+    "EMAIL_FROM": "My Fridge <onboarding@resend.dev>",
   },
   "env": {
     "staging": {
@@ -17,6 +18,7 @@
       "vars": {
         "APP_ENV": "staging",
         "BETTER_AUTH_URL": "https://my-fridge-api-staging.arme-malikinss.workers.dev",
+        "EMAIL_FROM": "My Fridge <onboarding@resend.dev>",
       },
     },
     "production": {
@@ -24,6 +26,7 @@
       "vars": {
         "APP_ENV": "production",
         "BETTER_AUTH_URL": "https://my-fridge-api-production.arme-malikinss.workers.dev",
+        "EMAIL_FROM": "My Fridge <onboarding@resend.dev>",
       },
     },
   },

@@ -1,6 +1,8 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { magicLink } from "better-auth/plugins/magic-link";
 import { createDb } from "../db";
+import { sendEmail } from "./email";
 import * as schema from "./schema";
 
 // A Worker gets its settings (env) only inside a request,
@@ -16,6 +18,18 @@ export function createAuth(env: CloudflareBindings) {
     // Password login is only a local test tool. Real users will sign in
     // with a magic link (module 17) and Google (module 18).
     emailAndPassword: { enabled: env.APP_ENV === "development" },
+    plugins: [
+      magicLink({
+        // The link works once and for 5 minutes (the default).
+        sendMagicLink: async ({ email, url }) => {
+          await sendEmail(env, {
+            to: email,
+            subject: "Sign in to My Fridge",
+            text: `Open this link to sign in. It works once, for 5 minutes:\n${url}`,
+          });
+        },
+      }),
+    ],
   });
 }
 
