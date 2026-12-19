@@ -6,6 +6,8 @@ const env = {
   DATABASE_URL: "postgresql://unused",
   BETTER_AUTH_URL: "http://localhost:8787",
   BETTER_AUTH_SECRET: "test-secret-that-is-at-least-32-characters-long",
+  GOOGLE_CLIENT_ID: "test.apps.googleusercontent.com",
+  GOOGLE_CLIENT_SECRET: "test-secret",
 };
 
 describe("GET /me", () => {

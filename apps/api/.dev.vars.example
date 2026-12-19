@@ -8,3 +8,8 @@ BETTER_AUTH_SECRET="CHANGE_ME"
 
 # RESEND_API_KEY: locally emails are only printed in the terminal, so any value works here.
 RESEND_API_KEY="unused-locally"
+
+# GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET: Google Cloud Console → Google Auth Platform → Clients
+# → the "My Fridge (dev + staging)" client.
+GOOGLE_CLIENT_ID="CHANGE_ME.apps.googleusercontent.com"
+GOOGLE_CLIENT_SECRET="CHANGE_ME"
