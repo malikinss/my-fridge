@@ -18,6 +18,14 @@ export function createAuth(env: CloudflareBindings) {
     // Password login is only a local test tool. Real users will sign in
     // with a magic link (module 17) and Google (module 18).
     emailAndPassword: { enabled: env.APP_ENV === "development" },
+    socialProviders: {
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID,
+        clientSecret: env.GOOGLE_CLIENT_SECRET,
+        // Always show the account picker, so you can choose which Google account to use.
+        prompt: "select_account",
+      },
+    },
     plugins: [
       magicLink({
         // The link works once and for 5 minutes (the default).
