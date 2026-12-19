@@ -8,6 +8,7 @@ import { locationsRoutes } from "./locations/locations.routes";
 import { productsRoutes } from "./products/products.routes";
 import { categoriesRoutes } from "./categories/categories.routes";
 import { authRoutes } from "./auth/auth.routes";
+import { requireAuth, type AuthEnv } from "./auth/require-auth";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -32,9 +33,16 @@ app.get("/health/db", async (c) => {
 });
 
 app.route("/", authRoutes);
-app.route("/locations", locationsRoutes);
-app.route("/categories", categoriesRoutes);
-app.route("/products", productsRoutes);
+
+// Everything below needs a signed-in user. A new router added here
+// is closed from the start, so nobody can forget to protect it.
+const protectedRoutes = new Hono<AuthEnv>()
+  .use(requireAuth)
+  .route("/locations", locationsRoutes)
+  .route("/categories", categoriesRoutes)
+  .route("/products", productsRoutes);
+
+app.route("/", protectedRoutes);
 
 app.notFound((c) => errorResponse(c, 404, "Not found"));
 

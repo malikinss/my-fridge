@@ -5,6 +5,9 @@ import * as service from "./products.service";
 
 vi.mock("./products.service");
 
+// Every request in this file is signed in. The 401 cases live in require-auth.test.ts.
+vi.mock("../auth/auth", () => import("../test/fake-auth"));
+
 const env = { DATABASE_URL: "postgresql://user:pass@localhost/test" };
 const householdId = "0664a89f-43db-4eaf-849f-b0f331835e65";
 
