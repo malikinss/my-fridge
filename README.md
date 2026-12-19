@@ -83,6 +83,8 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 
+Everything except `/health`, `/health/db` and `/api/auth/*` needs a signed-in user. Without a valid session cookie the API answers `401 { "error": "Not signed in" }`, even for paths that do not exist.
+
 Auth routes under `/api/auth/*` are handled by [Better Auth](https://www.better-auth.com). A `POST` that sends a session cookie must also send an `Origin` header (CSRF protection).
 
 In development the magic link email is not sent: the link is printed in the terminal where `pnpm --filter api dev` runs. On staging and production it is sent through [Resend](https://resend.com).
