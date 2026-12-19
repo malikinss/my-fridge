@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { LocationResponse, LocationsResponse } from "@my-fridge/shared";
+import type { AuthEnv } from "../auth/require-auth";
 import { createDb } from "../db";
 import { readJson, validationError } from "../lib/http";
 import { locationKind } from "../schema";
@@ -24,7 +25,7 @@ const updateLocationSchema = createLocationSchema
     message: "Send at least one field: name or kind",
   });
 
-export const locationsRoutes = new Hono<{ Bindings: CloudflareBindings }>();
+export const locationsRoutes = new Hono<AuthEnv>();
 
 locationsRoutes.get("/", async (c) => {
   const db = createDb(c.env.DATABASE_URL);

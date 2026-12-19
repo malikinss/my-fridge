@@ -7,6 +7,9 @@ import * as service from "./locations.service";
 // Replace the real service with fakes: we only test the HTTP part here.
 vi.mock("./locations.service");
 
+// Every request in this file is signed in. The 401 cases live in require-auth.test.ts.
+vi.mock("../auth/auth", () => import("../test/fake-auth"));
+
 // The routes read DATABASE_URL, but the fake service never connects.
 const env = { DATABASE_URL: "postgresql://user:pass@localhost/test" };
 

@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { CategoriesResponse, CategoryResponse } from "@my-fridge/shared";
+import type { AuthEnv } from "../auth/require-auth";
 import { createDb } from "../db";
 import { readJson, validationError } from "../lib/http";
 import * as service from "./categories.service";
@@ -14,7 +15,7 @@ const createCategorySchema = z.object({
 
 const updateCategorySchema = createCategorySchema.pick({ name: true });
 
-export const categoriesRoutes = new Hono<{ Bindings: CloudflareBindings }>();
+export const categoriesRoutes = new Hono<AuthEnv>();
 
 categoriesRoutes.get("/", async (c) => {
   const db = createDb(c.env.DATABASE_URL);

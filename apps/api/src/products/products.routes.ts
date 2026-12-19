@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import type { ProductResponse, ProductsResponse } from "@my-fridge/shared";
+import type { AuthEnv } from "../auth/require-auth";
 import { createDb } from "../db";
 import { readJson, validationError } from "../lib/http";
 import { productUnit } from "../schema";
@@ -26,7 +27,7 @@ const updateProductSchema = createProductSchema
     message: "Send at least one field to change",
   });
 
-export const productsRoutes = new Hono<{ Bindings: CloudflareBindings }>();
+export const productsRoutes = new Hono<AuthEnv>();
 
 productsRoutes.get("/", async (c) => {
   const db = createDb(c.env.DATABASE_URL);
