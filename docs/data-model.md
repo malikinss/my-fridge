@@ -122,5 +122,5 @@ erDiagram
 ## Notes
 
 - The `users` table will be created by the auth library in module 16. Its exact name and columns may change.
-- `memberships` connects users and households. One user can be in many households, and one household can have many users. This is a many-to-many relationship.The pair (`user_id`, `household_id`) is the primary key, so a user can be in the same household only once.
+- `memberships` connects users and households. One user can be in many households, and one household can have many users. This is a many-to-many relationship. The pair (`user_id`, `household_id`) is the primary key, so a user can be in the same household only once.
 - Money is stored in cents (`price_cents`) for the same reason as quantities: integers have no rounding errors.
