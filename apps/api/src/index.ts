@@ -8,6 +8,7 @@ import { locationsRoutes } from "./locations/locations.routes";
 import { productsRoutes } from "./products/products.routes";
 import { categoriesRoutes } from "./categories/categories.routes";
 import { authRoutes } from "./auth/auth.routes";
+import { householdsRoutes } from "./households/households.routes";
 import { requireAuth, type AuthEnv } from "./auth/require-auth";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
@@ -38,6 +39,7 @@ app.route("/", authRoutes);
 // is closed from the start, so nobody can forget to protect it.
 const protectedRoutes = new Hono<AuthEnv>()
   .use(requireAuth)
+  .route("/households", householdsRoutes)
   .route("/locations", locationsRoutes)
   .route("/categories", categoriesRoutes)
   .route("/products", productsRoutes);

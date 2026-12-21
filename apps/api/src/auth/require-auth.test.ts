@@ -18,6 +18,8 @@ describe("requireAuth", () => {
     ["POST", "/locations"],
     ["PATCH", "/locations/f24475e2-f15b-44b8-93d9-9d228b47eaf2"],
     ["DELETE", "/locations/f24475e2-f15b-44b8-93d9-9d228b47eaf2"],
+    ["GET", "/households"],
+    ["POST", "/households"],
     ["GET", "/categories"],
     ["POST", "/products"],
     ["GET", "/me"],
