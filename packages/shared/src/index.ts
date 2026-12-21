@@ -65,3 +65,19 @@ export type ProductsResponse = {
 export type ProductResponse = {
   product: ProductItem;
 };
+
+export type HouseholdRole = "owner" | "member";
+
+export type HouseholdItem = {
+  id: string;
+  name: string;
+  role: HouseholdRole;
+};
+
+export type HouseholdsResponse = {
+  households: HouseholdItem[];
+};
+
+export type HouseholdResponse = {
+  household: HouseholdItem;
+};

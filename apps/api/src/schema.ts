@@ -7,10 +7,12 @@ import {
   integer,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uuid,
 } from "drizzle-orm/pg-core";
+import { user } from "./auth/schema";
 
 export const households = pgTable("households", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -19,6 +21,30 @@ export const households = pgTable("households", {
     .notNull()
     .defaultNow(),
 });
+
+export const memberRole = pgEnum("member_role", ["owner", "member"]);
+
+// Connects users and households: many-to-many.
+// One row = "this user is in this household with this role".
+export const memberships = pgTable(
+  "memberships",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => households.id, { onDelete: "cascade" }),
+    role: memberRole("role").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.householdId] }),
+    index("memberships_household_id_idx").on(table.householdId),
+  ],
+);
 
 export const locationKind = pgEnum("location_kind", [
   "fridge",
