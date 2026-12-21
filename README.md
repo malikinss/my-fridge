@@ -60,6 +60,8 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 
 | Method   | Path                           | What it does                                                                                   |
 | -------- | ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| `GET`    | `/households`                  | Households of the signed-in user, with their `role` in each                                    |
+| `POST`   | `/households`                  | Create a household: `{ name }`. The creator becomes its `owner`                                |
 | `GET`    | `/locations`                   | List all locations                                                                             |
 | `POST`   | `/locations`                   | Create a location: `{ householdId, name, kind }`                                               |
 | `PATCH`  | `/locations/:id`               | Change `name` and/or `kind`                                                                    |
