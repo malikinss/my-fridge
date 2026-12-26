@@ -7,6 +7,7 @@ import * as service from "./categories.service";
 vi.mock("./categories.repository");
 
 const db = {} as Db;
+const householdId = "0664a89f-43db-4eaf-849f-b0f331835e65";
 const categoryId = "3b7c4f0e-9a1d-4e5f-8b2a-6c9d0e1f2a3b";
 
 beforeEach(() => {
@@ -33,7 +34,7 @@ describe("renameCategory", () => {
     vi.mocked(repository.updateCategory).mockResolvedValue(undefined);
 
     await expect(
-      service.renameCategory(db, categoryId, "Snacks"),
+      service.renameCategory(db, householdId, categoryId, "Snacks"),
     ).rejects.toThrow(NotFoundError);
   });
 });
@@ -42,8 +43,8 @@ describe("removeCategory", () => {
   it("throws NotFoundError when nothing was deleted", async () => {
     vi.mocked(repository.deleteCategory).mockResolvedValue(false);
 
-    await expect(service.removeCategory(db, categoryId)).rejects.toThrow(
-      NotFoundError,
-    );
+    await expect(
+      service.removeCategory(db, householdId, categoryId),
+    ).rejects.toThrow(NotFoundError);
   });
 });

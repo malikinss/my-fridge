@@ -1,5 +1,5 @@
-import { asc, eq } from "drizzle-orm";
-import type { HouseholdItem } from "@my-fridge/shared";
+import { and, asc, eq } from "drizzle-orm";
+import type { HouseholdItem, HouseholdRole } from "@my-fridge/shared";
 import type { Db } from "../db";
 import { households, memberships } from "../schema";
 
@@ -45,4 +45,22 @@ export async function insertHouseholdWithOwner(
     return undefined;
   }
   return { ...household, role: "owner" };
+}
+
+// The user's role in this household, or undefined if they are not in it.
+export async function findMemberRole(
+  db: Db,
+  userId: string,
+  householdId: string,
+): Promise<HouseholdRole | undefined> {
+  const [row] = await db
+    .select({ role: memberships.role })
+    .from(memberships)
+    .where(
+      and(
+        eq(memberships.userId, userId),
+        eq(memberships.householdId, householdId),
+      ),
+    );
+  return row?.role;
 }

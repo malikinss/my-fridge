@@ -8,8 +8,11 @@ import type { LocationChanges, NewLocation } from "./locations.repository";
 // The service holds the rules: what counts as "not found",
 // what to do when the database refuses. It knows nothing about HTTP.
 
-export function listLocations(db: Db): Promise<LocationItem[]> {
-  return repository.findAllLocations(db);
+export function listLocations(
+  db: Db,
+  householdId: string,
+): Promise<LocationItem[]> {
+  return repository.findAllLocations(db, householdId);
 }
 
 export async function createLocation(
@@ -32,20 +35,30 @@ export async function createLocation(
 
 export async function renameOrRetypeLocation(
   db: Db,
+  householdId: string,
   id: string,
   changes: LocationChanges,
 ): Promise<LocationItem> {
-  const location = await repository.updateLocation(db, id, changes);
+  const location = await repository.updateLocation(
+    db,
+    householdId,
+    id,
+    changes,
+  );
   if (!location) {
     throw new NotFoundError("Location not found");
   }
   return location;
 }
 
-export async function removeLocation(db: Db, id: string): Promise<void> {
+export async function removeLocation(
+  db: Db,
+  householdId: string,
+  id: string,
+): Promise<void> {
   let deleted: boolean;
   try {
-    deleted = await repository.deleteLocation(db, id);
+    deleted = await repository.deleteLocation(db, householdId, id);
   } catch (error) {
     const code = postgresErrorCode(error);
     if (code === "23001" || code === "23503") {

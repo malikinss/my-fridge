@@ -10,6 +10,7 @@ import { categoriesRoutes } from "./categories/categories.routes";
 import { authRoutes } from "./auth/auth.routes";
 import { householdsRoutes } from "./households/households.routes";
 import { requireAuth, type AuthEnv } from "./auth/require-auth";
+import { requireMember, type HouseholdEnv } from "./households/require-member";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -35,14 +36,19 @@ app.get("/health/db", async (c) => {
 
 app.route("/", authRoutes);
 
+// Everything inside one household: requireMember lets in only its members.
+const householdScopedRoutes = new Hono<HouseholdEnv>()
+  .use(requireMember)
+  .route("/locations", locationsRoutes)
+  .route("/categories", categoriesRoutes)
+  .route("/products", productsRoutes);
+
 // Everything below needs a signed-in user. A new router added here
 // is closed from the start, so nobody can forget to protect it.
 const protectedRoutes = new Hono<AuthEnv>()
   .use(requireAuth)
   .route("/households", householdsRoutes)
-  .route("/locations", locationsRoutes)
-  .route("/categories", categoriesRoutes)
-  .route("/products", productsRoutes);
+  .route("/households/:householdId", householdScopedRoutes);
 
 app.route("/", protectedRoutes);
 
