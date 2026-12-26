@@ -5,8 +5,11 @@ import { postgresErrorCode } from "../lib/postgres";
 import * as repository from "./categories.repository";
 import type { NewCategory } from "./categories.repository";
 
-export async function listCategories(db: Db): Promise<CategoryItem[]> {
-  return repository.findAllCategories(db);
+export async function listCategories(
+  db: Db,
+  householdId: string,
+): Promise<CategoryItem[]> {
+  return repository.findAllCategories(db, householdId);
 }
 
 export async function createCategory(
@@ -29,18 +32,23 @@ export async function createCategory(
 
 export async function renameCategory(
   db: Db,
+  householdId: string,
   id: string,
   name: string,
 ): Promise<CategoryItem> {
-  const category = await repository.updateCategory(db, id, name);
+  const category = await repository.updateCategory(db, householdId, id, name);
   if (!category) {
     throw new NotFoundError("Category not found");
   }
   return category;
 }
 
-export async function removeCategory(db: Db, id: string): Promise<void> {
-  const category = await repository.deleteCategory(db, id);
+export async function removeCategory(
+  db: Db,
+  householdId: string,
+  id: string,
+): Promise<void> {
+  const category = await repository.deleteCategory(db, householdId, id);
   if (!category) {
     throw new NotFoundError("Category not found");
   }

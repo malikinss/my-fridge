@@ -12,16 +12,18 @@ const env = {
   GOOGLE_CLIENT_SECRET: "test-secret",
 };
 
+const home = "/households/0664a89f-43db-4eaf-849f-b0f331835e65";
+
 describe("requireAuth", () => {
   it.each([
-    ["GET", "/locations"],
-    ["POST", "/locations"],
-    ["PATCH", "/locations/f24475e2-f15b-44b8-93d9-9d228b47eaf2"],
-    ["DELETE", "/locations/f24475e2-f15b-44b8-93d9-9d228b47eaf2"],
     ["GET", "/households"],
     ["POST", "/households"],
-    ["GET", "/categories"],
-    ["POST", "/products"],
+    ["GET", `${home}/locations`],
+    ["POST", `${home}/locations`],
+    ["PATCH", `${home}/locations/f24475e2-f15b-44b8-93d9-9d228b47eaf2`],
+    ["DELETE", `${home}/locations/f24475e2-f15b-44b8-93d9-9d228b47eaf2`],
+    ["GET", `${home}/categories`],
+    ["POST", `${home}/products`],
     ["GET", "/me"],
   ])("%s %s answers 401 without a session", async (method, path) => {
     const res = await app.request(path, { method }, env);

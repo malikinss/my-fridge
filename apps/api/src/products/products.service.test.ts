@@ -51,7 +51,7 @@ describe("changeProduct", () => {
     vi.mocked(repository.updateProduct).mockResolvedValue(undefined);
 
     await expect(
-      service.changeProduct(db, milk.id, { minQuantity: 3 }),
+      service.changeProduct(db, milk.householdId, milk.id, { minQuantity: 3 }),
     ).rejects.toThrow(NotFoundError);
   });
 });
@@ -60,9 +60,9 @@ describe("removeProduct", () => {
   it("refuses to delete a product that still has stock", async () => {
     vi.mocked(repository.countStockedBatches).mockResolvedValue(1);
 
-    await expect(service.removeProduct(db, milk.id)).rejects.toThrow(
-      ConflictError,
-    );
+    await expect(
+      service.removeProduct(db, milk.householdId, milk.id),
+    ).rejects.toThrow(ConflictError);
     expect(repository.deleteProduct).not.toHaveBeenCalled();
   });
 
@@ -70,16 +70,22 @@ describe("removeProduct", () => {
     vi.mocked(repository.countStockedBatches).mockResolvedValue(0);
     vi.mocked(repository.deleteProduct).mockResolvedValue(true);
 
-    await expect(service.removeProduct(db, milk.id)).resolves.toBeUndefined();
-    expect(repository.deleteProduct).toHaveBeenCalledWith(db, milk.id);
+    await expect(
+      service.removeProduct(db, milk.householdId, milk.id),
+    ).resolves.toBeUndefined();
+    expect(repository.deleteProduct).toHaveBeenCalledWith(
+      db,
+      milk.householdId,
+      milk.id,
+    );
   });
 
   it("throws NotFoundError when the product does not exist", async () => {
     vi.mocked(repository.countStockedBatches).mockResolvedValue(0);
     vi.mocked(repository.deleteProduct).mockResolvedValue(false);
 
-    await expect(service.removeProduct(db, milk.id)).rejects.toThrow(
-      NotFoundError,
-    );
+    await expect(
+      service.removeProduct(db, milk.householdId, milk.id),
+    ).rejects.toThrow(NotFoundError);
   });
 });

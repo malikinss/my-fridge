@@ -59,9 +59,14 @@ describe("renameOrRetypeLocation", () => {
     const renamed = { ...fridge, name: "Big fridge" };
     vi.mocked(repository.updateLocation).mockResolvedValue(renamed);
 
-    const result = await service.renameOrRetypeLocation(db, fridge.id, {
-      name: "Big fridge",
-    });
+    const result = await service.renameOrRetypeLocation(
+      db,
+      fridge.householdId,
+      fridge.id,
+      {
+        name: "Big fridge",
+      },
+    );
 
     expect(result.name).toBe("Big fridge");
   });
@@ -70,7 +75,9 @@ describe("renameOrRetypeLocation", () => {
     vi.mocked(repository.updateLocation).mockResolvedValue(undefined);
 
     await expect(
-      service.renameOrRetypeLocation(db, fridge.id, { name: "x" }),
+      service.renameOrRetypeLocation(db, fridge.householdId, fridge.id, {
+        name: "x",
+      }),
     ).rejects.toThrow(NotFoundError);
   });
 });
@@ -80,16 +87,16 @@ describe("removeLocation", () => {
     vi.mocked(repository.deleteLocation).mockResolvedValue(true);
 
     await expect(
-      service.removeLocation(db, fridge.id),
+      service.removeLocation(db, fridge.householdId, fridge.id),
     ).resolves.toBeUndefined();
   });
 
   it("throws NotFoundError when nothing was deleted", async () => {
     vi.mocked(repository.deleteLocation).mockResolvedValue(false);
 
-    await expect(service.removeLocation(db, fridge.id)).rejects.toThrow(
-      NotFoundError,
-    );
+    await expect(
+      service.removeLocation(db, fridge.householdId, fridge.id),
+    ).rejects.toThrow(NotFoundError);
   });
 
   it("throws ConflictError when the location still has stock", async () => {
@@ -97,15 +104,17 @@ describe("removeLocation", () => {
       postgresError("23001"),
     );
 
-    await expect(service.removeLocation(db, fridge.id)).rejects.toThrow(
-      ConflictError,
-    );
+    await expect(
+      service.removeLocation(db, fridge.householdId, fridge.id),
+    ).rejects.toThrow(ConflictError);
   });
 
   it("lets unknown errors through untouched", async () => {
     const boom = new Error("Connection lost");
     vi.mocked(repository.deleteLocation).mockRejectedValue(boom);
 
-    await expect(service.removeLocation(db, fridge.id)).rejects.toBe(boom);
+    await expect(
+      service.removeLocation(db, fridge.householdId, fridge.id),
+    ).rejects.toBe(boom);
   });
 });

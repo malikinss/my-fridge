@@ -38,8 +38,19 @@ export type ProductChanges = {
   isHomemade?: boolean | undefined;
 };
 
-export async function findAllProducts(db: Db): Promise<ProductItem[]> {
-  return db.select(columns).from(products).orderBy(asc(products.name));
+function inHousehold(householdId: string, id: string) {
+  return and(eq(products.householdId, householdId), eq(products.id, id));
+}
+
+export async function findAllProducts(
+  db: Db,
+  householdId: string,
+): Promise<ProductItem[]> {
+  return db
+    .select(columns)
+    .from(products)
+    .where(eq(products.householdId, householdId))
+    .orderBy(asc(products.name));
 }
 
 export async function insertProduct(
@@ -52,21 +63,26 @@ export async function insertProduct(
 
 export async function updateProduct(
   db: Db,
+  householdId: string,
   id: string,
   changes: ProductChanges,
 ): Promise<ProductItem | undefined> {
   const [row] = await db
     .update(products)
     .set(changes)
-    .where(eq(products.id, id))
+    .where(inHousehold(householdId, id))
     .returning(columns);
   return row;
 }
 
-export async function deleteProduct(db: Db, id: string): Promise<boolean> {
+export async function deleteProduct(
+  db: Db,
+  householdId: string,
+  id: string,
+): Promise<boolean> {
   const rows = await db
     .delete(products)
-    .where(eq(products.id, id))
+    .where(inHousehold(householdId, id))
     .returning({ id: products.id });
   return rows.length > 0;
 }
@@ -74,10 +90,15 @@ export async function deleteProduct(db: Db, id: string): Promise<boolean> {
 // Batches that still hold something. Empty batches are just history.
 export async function countStockedBatches(
   db: Db,
+  householdId: string,
   productId: string,
 ): Promise<number> {
   return db.$count(
     stockBatches,
-    and(eq(stockBatches.productId, productId), gt(stockBatches.quantity, 0)),
+    and(
+      eq(stockBatches.householdId, householdId),
+      eq(stockBatches.productId, productId),
+      gt(stockBatches.quantity, 0),
+    ),
   );
 }

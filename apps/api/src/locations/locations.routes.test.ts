@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { ErrorResponse, LocationItem } from "@my-fridge/shared";
 import app from "../index";
+import { findMemberRole } from "../households/households.repository";
 import { NotFoundError } from "../lib/errors";
 import * as service from "./locations.service";
 
@@ -9,6 +10,10 @@ vi.mock("./locations.service");
 
 // Every request in this file is signed in. The 401 cases live in require-auth.test.ts.
 vi.mock("../auth/auth", () => import("../test/fake-auth"));
+
+// requireMember asks the repository for the role. Here the answer is
+// always "owner". The 404 for strangers lives in require-member.test.ts.
+vi.mock("../households/households.repository");
 
 // The routes read DATABASE_URL, but the fake service never connects.
 const env = { DATABASE_URL: "postgresql://user:pass@localhost/test" };
@@ -19,6 +24,8 @@ const fridge: LocationItem = {
   name: "Fridge",
   kind: "fridge",
 };
+
+const base = `/households/${fridge.householdId}/locations`;
 
 function sendJson(method: string, path: string, body: unknown) {
   return app.request(
@@ -34,25 +41,31 @@ function sendJson(method: string, path: string, body: unknown) {
 
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.mocked(findMemberRole).mockResolvedValue("owner");
 });
 
-describe("GET /locations", () => {
+describe("GET /households/:householdId/locations", () => {
   it("returns the list from the service", async () => {
     vi.mocked(service.listLocations).mockResolvedValue([fridge]);
 
-    const res = await app.request("/locations", {}, env);
+    const res = await app.request(base, {}, env);
 
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ locations: [fridge] });
+    expect(service.listLocations).toHaveBeenCalledWith(
+      expect.anything(),
+      fridge.householdId,
+    );
   });
 });
 
-describe("POST /locations", () => {
-  it("creates a location and answers 201", async () => {
+describe("POST /households/:householdId/locations", () => {
+  it("creates a location in the household from the URL", async () => {
     vi.mocked(service.createLocation).mockResolvedValue(fridge);
 
-    const res = await sendJson("POST", "/locations", {
-      householdId: fridge.householdId,
+    // A householdId in the body is ignored: Zod drops unknown fields.
+    const res = await sendJson("POST", base, {
+      householdId: "00000000-0000-4000-8000-000000000000",
       name: "  Fridge ",
       kind: "fridge",
     });
@@ -67,8 +80,7 @@ describe("POST /locations", () => {
   });
 
   it("answers 400 and never calls the service for bad input", async () => {
-    const res = await sendJson("POST", "/locations", {
-      householdId: fridge.householdId,
+    const res = await sendJson("POST", base, {
       name: "",
       kind: "garage",
     });
@@ -80,9 +92,9 @@ describe("POST /locations", () => {
   });
 });
 
-describe("PATCH /locations/:id", () => {
+describe("PATCH /households/:householdId/locations/:id", () => {
   it("answers 400 for an id that is not a UUID", async () => {
-    const res = await sendJson("PATCH", "/locations/abc", { name: "x" });
+    const res = await sendJson("PATCH", `${base}/abc`, { name: "x" });
 
     expect(res.status).toBe(400);
   });
@@ -92,7 +104,7 @@ describe("PATCH /locations/:id", () => {
       new NotFoundError("Location not found"),
     );
 
-    const res = await sendJson("PATCH", `/locations/${fridge.id}`, {
+    const res = await sendJson("PATCH", `${base}/${fridge.id}`, {
       name: "x",
     });
 
@@ -101,18 +113,23 @@ describe("PATCH /locations/:id", () => {
   });
 });
 
-describe("DELETE /locations/:id", () => {
+describe("DELETE /households/:householdId/locations/:id", () => {
   it("answers 204 with an empty body", async () => {
     vi.mocked(service.removeLocation).mockResolvedValue();
 
     const res = await app.request(
-      `/locations/${fridge.id}`,
+      `${base}/${fridge.id}`,
       { method: "DELETE" },
       env,
     );
 
     expect(res.status).toBe(204);
     expect(await res.text()).toBe("");
+    expect(service.removeLocation).toHaveBeenCalledWith(
+      expect.anything(),
+      fridge.householdId,
+      fridge.id,
+    );
   });
 });
 
@@ -121,7 +138,7 @@ describe("unknown errors and routes", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.mocked(service.listLocations).mockRejectedValue(new Error("Boom"));
 
-    const res = await app.request("/locations", {}, env);
+    const res = await app.request(base, {}, env);
 
     expect(res.status).toBe(500);
     expect(await res.json()).toEqual({ error: "Internal server error" });

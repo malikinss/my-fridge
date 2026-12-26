@@ -7,8 +7,11 @@ import type { NewProduct, ProductChanges } from "./products.repository";
 
 const missingReference = "Household, category or location not found";
 
-export function listProducts(db: Db): Promise<ProductItem[]> {
-  return repository.findAllProducts(db);
+export function listProducts(
+  db: Db,
+  householdId: string,
+): Promise<ProductItem[]> {
+  return repository.findAllProducts(db, householdId);
 }
 
 export async function createProduct(
@@ -31,12 +34,13 @@ export async function createProduct(
 
 export async function changeProduct(
   db: Db,
+  householdId: string,
   id: string,
   changes: ProductChanges,
 ): Promise<ProductItem> {
   let product: ProductItem | undefined;
   try {
-    product = await repository.updateProduct(db, id, changes);
+    product = await repository.updateProduct(db, householdId, id, changes);
   } catch (error) {
     if (postgresErrorCode(error) === "23503") {
       throw new BadRequestError(missingReference);
@@ -52,14 +56,18 @@ export async function changeProduct(
 // The database would delete the product's batches together with it
 // (ON DELETE CASCADE). That would silently lose real food,
 // so the service refuses while anything is still in stock.
-export async function removeProduct(db: Db, id: string): Promise<void> {
-  const stocked = await repository.countStockedBatches(db, id);
+export async function removeProduct(
+  db: Db,
+  householdId: string,
+  id: string,
+): Promise<void> {
+  const stocked = await repository.countStockedBatches(db, householdId, id);
   if (stocked > 0) {
     throw new ConflictError(
       "Product still has stock. Use it up or discard it first",
     );
   }
-  const deleted = await repository.deleteProduct(db, id);
+  const deleted = await repository.deleteProduct(db, householdId, id);
   if (!deleted) {
     throw new NotFoundError("Product not found");
   }
