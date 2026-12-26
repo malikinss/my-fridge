@@ -54,38 +54,40 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 - Web: http://localhost:5173
 - API: http://localhost:8787/health
 - Database check: http://localhost:8787/health/db
-- Locations: http://localhost:8787/locations
+- Your households: http://localhost:8787/households
 
 ## API
 
-| Method   | Path                           | What it does                                                                                   |
-| -------- | ------------------------------ | ---------------------------------------------------------------------------------------------- |
-| `GET`    | `/households`                  | Households of the signed-in user, with their `role` in each                                    |
-| `POST`   | `/households`                  | Create a household: `{ name }`. The creator becomes its `owner`                                |
-| `GET`    | `/locations`                   | List all locations                                                                             |
-| `POST`   | `/locations`                   | Create a location: `{ householdId, name, kind }`                                               |
-| `PATCH`  | `/locations/:id`               | Change `name` and/or `kind`                                                                    |
-| `DELETE` | `/locations/:id`               | Delete a location without stock                                                                |
-| `GET`    | `/categories`                  | List all categories                                                                            |
-| `POST`   | `/categories`                  | Create a category: `{ householdId, name }`                                                     |
-| `PATCH`  | `/categories/:id`              | Rename a category: `{ name }`                                                                  |
-| `DELETE` | `/categories/:id`              | Delete a category (its products stay, without a category)                                      |
-| `GET`    | `/products`                    | List all products                                                                              |
-| `POST`   | `/products`                    | Create a product: `{ householdId, name, unit }` plus optional fields                           |
-| `PATCH`  | `/products/:id`                | Change any product field except `householdId`                                                  |
-| `DELETE` | `/products/:id`                | Delete a product without stock                                                                 |
-| `GET`    | `/me`                          | The signed-in user, or `401`                                                                   |
-| `POST`   | `/api/auth/sign-up/email`      | Create a user: `{ email, password, name }` (development only)                                  |
-| `POST`   | `/api/auth/sign-in/email`      | Sign in: `{ email, password }`, sets the session cookie (development only)                     |
-| `POST`   | `/api/auth/sign-out`           | Sign out and clear the session cookie                                                          |
-| `POST`   | `/api/auth/sign-in/magic-link` | Email a sign-in link: `{ email, callbackURL? }`                                                |
-| `GET`    | `/api/auth/magic-link/verify`  | The link from the email: signs in, sets the session cookie, redirects to `callbackURL`         |
-| `POST`   | `/api/auth/sign-in/social`     | Start Google sign-in: `{ provider: "google", callbackURL? }`, returns the Google `url` to open |
-| `GET`    | `/api/auth/callback/google`    | Google sends the user back here: signs in, sets the session cookie, redirects to `callbackURL` |
+| Method   | Path                              | What it does                                                                                   |
+| -------- | --------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `GET`    | `/households`                     | Households of the signed-in user, with their `role` in each                                    |
+| `POST`   | `/households`                     | Create a household: `{ name }`. The creator becomes its `owner`                                |
+| `GET`    | `/households/:hid/locations`      | Locations of the household                                                                     |
+| `POST`   | `/households/:hid/locations`      | Create a location: `{ name, kind }`                                                            |
+| `PATCH`  | `/households/:hid/locations/:id`  | Change `name` and/or `kind`                                                                    |
+| `DELETE` | `/households/:hid/locations/:id`  | Delete a location without stock                                                                |
+| `GET`    | `/households/:hid/categories`     | Categories of the household                                                                    |
+| `POST`   | `/households/:hid/categories`     | Create a category: `{ name }`                                                                  |
+| `PATCH`  | `/households/:hid/categories/:id` | Rename a category: `{ name }`                                                                  |
+| `DELETE` | `/households/:hid/categories/:id` | Delete a category (its products stay, without a category)                                      |
+| `GET`    | `/households/:hid/products`       | Products of the household                                                                      |
+| `POST`   | `/households/:hid/products`       | Create a product: `{ name, unit }` plus optional fields                                        |
+| `PATCH`  | `/households/:hid/products/:id`   | Change any product field                                                                       |
+| `DELETE` | `/households/:hid/products/:id`   | Delete a product without stock                                                                 |
+| `GET`    | `/me`                             | The signed-in user, or `401`                                                                   |
+| `POST`   | `/api/auth/sign-up/email`         | Create a user: `{ email, password, name }` (development only)                                  |
+| `POST`   | `/api/auth/sign-in/email`         | Sign in: `{ email, password }`, sets the session cookie (development only)                     |
+| `POST`   | `/api/auth/sign-out`              | Sign out and clear the session cookie                                                          |
+| `POST`   | `/api/auth/sign-in/magic-link`    | Email a sign-in link: `{ email, callbackURL? }`                                                |
+| `GET`    | `/api/auth/magic-link/verify`     | The link from the email: signs in, sets the session cookie, redirects to `callbackURL`         |
+| `POST`   | `/api/auth/sign-in/social`        | Start Google sign-in: `{ provider: "google", callbackURL? }`, returns the Google `url` to open |
+| `GET`    | `/api/auth/callback/google`       | Google sends the user back here: signs in, sets the session cookie, redirects to `callbackURL` |
 
 Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 
 Everything except `/health`, `/health/db` and `/api/auth/*` needs a signed-in user. Without a valid session cookie the API answers `401 { "error": "Not signed in" }`, even for paths that do not exist.
+
+`:hid` is a household id. Paths under `/households/:hid/` work only for members of that household. Everyone else gets `404 { "error": "Household not found" }`, the same answer as for a household that does not exist.
 
 Auth routes under `/api/auth/*` are handled by [Better Auth](https://www.better-auth.com). A `POST` that sends a session cookie must also send an `Origin` header (CSRF protection).
 
