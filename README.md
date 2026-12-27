@@ -74,6 +74,8 @@ and the cupboards together with everyone at home. Works on phones as a PWA.
 | `POST`   | `/households/:hid/products`       | Create a product: `{ name, unit }` plus optional fields                                        |
 | `PATCH`  | `/households/:hid/products/:id`   | Change any product field                                                                       |
 | `DELETE` | `/households/:hid/products/:id`   | Delete a product without stock                                                                 |
+| `POST`   | `/households/:hid/invites`        | Create an invite: returns a one-time `token` that works for 7 days                             |
+| `POST`   | `/invites/accept`                 | Join a household with an invite: `{ token }`                                                   |
 | `GET`    | `/me`                             | The signed-in user, or `401`                                                                   |
 | `POST`   | `/api/auth/sign-up/email`         | Create a user: `{ email, password, name }` (development only)                                  |
 | `POST`   | `/api/auth/sign-in/email`         | Sign in: `{ email, password }`, sets the session cookie (development only)                     |
@@ -88,6 +90,8 @@ Errors come back as JSON: `{ "error": "...", "issues": [...] }`.
 Everything except `/health`, `/health/db` and `/api/auth/*` needs a signed-in user. Without a valid session cookie the API answers `401 { "error": "Not signed in" }`, even for paths that do not exist.
 
 `:hid` is a household id. Paths under `/households/:hid/` work only for members of that household. Everyone else gets `404 { "error": "Household not found" }`, the same answer as for a household that does not exist.
+
+An invite token is shown once, when it is created. The database keeps only its SHA-256 hash. A token works once and for 7 days. Unknown, used and expired tokens all get `404 { "error": "Invite not found" }`. A member who accepts an invite to their own household stays as they are, and the invite stays unused.
 
 Auth routes under `/api/auth/*` are handled by [Better Auth](https://www.better-auth.com). A `POST` that sends a session cookie must also send an `Origin` header (CSRF protection).
 
