@@ -11,6 +11,10 @@ import { authRoutes } from "./auth/auth.routes";
 import { householdsRoutes } from "./households/households.routes";
 import { requireAuth, type AuthEnv } from "./auth/require-auth";
 import { requireMember, type HouseholdEnv } from "./households/require-member";
+import {
+  householdInvitesRoutes,
+  invitesRoutes,
+} from "./invites/invites.routes";
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
@@ -41,14 +45,16 @@ const householdScopedRoutes = new Hono<HouseholdEnv>()
   .use(requireMember)
   .route("/locations", locationsRoutes)
   .route("/categories", categoriesRoutes)
-  .route("/products", productsRoutes);
+  .route("/products", productsRoutes)
+  .route("/invites", householdInvitesRoutes);
 
 // Everything below needs a signed-in user. A new router added here
 // is closed from the start, so nobody can forget to protect it.
 const protectedRoutes = new Hono<AuthEnv>()
   .use(requireAuth)
   .route("/households", householdsRoutes)
-  .route("/households/:householdId", householdScopedRoutes);
+  .route("/households/:householdId", householdScopedRoutes)
+  .route("/invites", invitesRoutes);
 
 app.route("/", protectedRoutes);
 

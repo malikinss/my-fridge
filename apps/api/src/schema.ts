@@ -46,6 +46,32 @@ export const memberships = pgTable(
   ],
 );
 
+// An invitation to join a household. The link holds a random token;
+// the table keeps only its SHA-256 hash, so a leaked table
+// gives nobody a working link.
+export const invites = pgTable(
+  "invites",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    householdId: uuid("household_id")
+      .notNull()
+      .references(() => households.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    createdBy: text("created_by")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    usedBy: text("used_by").references(() => user.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("invites_household_id_idx").on(table.householdId)],
+);
+
 export const locationKind = pgEnum("location_kind", [
   "fridge",
   "freezer",
