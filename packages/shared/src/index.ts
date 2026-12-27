@@ -81,3 +81,12 @@ export type HouseholdsResponse = {
 export type HouseholdResponse = {
   household: HouseholdItem;
 };
+
+export type InviteItem = {
+  token: string;
+  expiresAt: string;
+};
+
+export type InviteResponse = {
+  invite: InviteItem;
+};
